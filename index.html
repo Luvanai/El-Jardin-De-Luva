@@ -1,0 +1,1719 @@
+<!doctype html>
+<!--
+  ====================== GUÍA RÁPIDA PARA EDITAR ======================
+  Abre este archivo en VS Code y usa Ctrl+F para buscar:
+
+   - Colores de la web ................. "1. COLORES"
+   - Botones de enlaces (Inicio) ....... "PESTAÑA 1: INICIO"
+   - Agregar una Semilla nueva ......... "2. LISTA DE SEMILLAS"
+   - Mapas de mundos ................... "3. Semillas que tienen mapa"
+   - Pestaña Mundos .................... "5. PESTAÑA MUNDOS"
+   - Agregar un tutorial (video) ....... "7. LISTA DE TUTORIALES"
+   - Preguntas frecuentes (Inicio) ..... "PREGUNTAS FRECUENTES"
+   - Vista previa al compartir ......... "VISTA PREVIA AL COMPARTIR"
+
+  Las imágenes están en la carpeta "imagenes" (junto a este archivo):
+   imagenes/portadas/CÓDIGO.webp  imagenes/mundos/CÓDIGO.webp  (también sirve .jpg)
+   imagenes/banner.webp           imagenes/fondo-redes.webp    imagenes/compartir.jpg
+  Lee LEEME.txt para los pasos completos.
+  Haz una copia de este archivo antes de editar.
+  =====================================================================
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>LuvaNai · El Jardín</title>
+    <meta name="description" content="El Jardín de Luva: guía de Semillas de Los Sims 4, mapas de mundos y tutoriales." />
+    <meta name="theme-color" content="#8a5cc7" />
+    <link rel="icon" type="image/png" href="imagenes/favicon.png" />
+    <link rel="apple-touch-icon" href="imagenes/favicon.png" />
+    <!-- VISTA PREVIA AL COMPARTIR EL ENLACE (Discord, WhatsApp, redes).
+         La dirección de tu web ya está puesta (el-jardin-de-luvanai.netlify.app).
+         Si algún día cambias de dirección, cámbiala en estas dos líneas. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://el-jardin-de-luvanai.netlify.app/" />
+    <meta property="og:title" content="LuvaNai · El Jardín" />
+    <meta property="og:description" content="Guía de Semillas de Los Sims 4, mapas de mundos y tutoriales. ¡Bienvenido al Jardín! 🌿" />
+    <meta property="og:image" content="https://el-jardin-de-luvanai.netlify.app/imagenes/compartir.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      /* ===== 1. COLORES  (modo claro y modo oscuro: aquí cambias los colores de la web) ===== */
+      :root {
+        box-sizing: border-box;
+        color-scheme: light;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        --bg: #f4effb;
+        --card: #fff;
+        --tx: #2b2540;
+        --mu: #6b6485;
+        --bd: #e3d9f2;
+        --ac: #8a5cc7;
+        --ac2: #f1e8fb;
+        --ep: #2e9e4f;
+        --gp: #2f7fd1;
+        --sp: #d9822b;
+        --kit: #a24fc2;
+        --kc: #d94f8e;
+        --g1: #f3ecfc;
+        --g2: #e8f6ee;
+        --g3: #fdeaf3;
+        --h1: #5b3a98;
+        --hero1: #d9f0df;
+        --hero2: #e9dcfa;
+        --base: #14a5a5;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #1d1830;
+        --card: #2a2342;
+        --tx: #efe9fb;
+        --mu: #b3a9cf;
+        --bd: #3d3560;
+        --ac: #a97ee6;
+        --ac2: #352c58;
+        --ep: #4cc474;
+        --gp: #5aa2ee;
+        --sp: #f0a350;
+        --kit: #c682e0;
+        --kc: #f06fae;
+        --g1: #241c3d;
+        --g2: #1c2a33;
+        --g3: #2d1c33;
+        --h1: #d2b8ff;
+        --hero1: #1f3a2c;
+        --hero2: #33284f;
+        --base: #3cc7c7;
+      }
+      /* ===== 2. BASE DE LA PÁGINA ===== */
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg) linear-gradient(160deg, var(--g1) 0%, var(--g2) 50%, var(--g3) 100%)
+          fixed;
+        color: var(--tx);
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        line-height: 1.4;
+      }
+      main {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 16px 16px 48px;
+      }
+      /* ===== 3. BARRA SUPERIOR  (pestañas Inicio / Semillas / Mundos y botón de modo oscuro) ===== */
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      .tabs {
+        display: flex;
+        gap: 6px;
+        background: var(--card);
+        border: 1px solid var(--bd);
+        border-radius: 999px;
+        padding: 4px;
+      }
+      .tabs a {
+        padding: 8px 18px;
+        border-radius: 999px;
+        color: var(--tx);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+      .tabs a.on {
+        background: var(--ac);
+        color: #fff;
+      }
+      /* ===== 4. INICIO  (portada y botones de enlaces) ===== */
+      .hero {
+        text-align: center;
+        padding: 32px 18px 30px;
+        border-radius: 28px;
+        background: linear-gradient(135deg, var(--hero1), var(--hero2));
+        border: 3px solid var(--tx);
+        box-shadow: 7px 7px 0 var(--ac);
+        margin: 6px 0 30px;
+        position: relative;
+      }
+      .hero .em {
+        font-size: 2.3rem;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+      }
+      .hero .em span {
+        display: inline-block;
+        animation: bob 2.4s ease-in-out infinite;
+      }
+      .hero .em span:nth-child(2n) {
+        animation-delay: 0.4s;
+      }
+      .hero .em span:nth-child(3n) {
+        animation-delay: 0.8s;
+      }
+      @keyframes bob {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-6deg);
+        }
+        50% {
+          transform: translateY(-10px) rotate(6deg);
+        }
+      }
+      h1 {
+        margin: 10px 0 6px;
+        color: var(--h1);
+        font-family: ui-rounded, "Nunito", "Trebuchet MS", system-ui, sans-serif;
+        font-weight: 900;
+        font-size: clamp(2rem, 7vw, 3.2rem);
+      }
+      .sub {
+        color: var(--mu);
+        margin: 0 0 18px;
+        font-size: 1.05rem;
+      }
+      .cta {
+        display: inline-block;
+        padding: 12px 24px;
+        border-radius: 999px;
+        background: var(--kc);
+        color: #fff;
+        font-weight: 800;
+        text-decoration: none;
+        border: 3px solid var(--tx);
+        box-shadow: 4px 4px 0 var(--tx);
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+      .cta:hover {
+        transform: translate(-2px, -2px) rotate(-2deg);
+        box-shadow: 7px 7px 0 var(--tx);
+      }
+      .grp {
+        margin-bottom: 28px;
+      }
+      .grp h2 {
+        display: inline-block;
+        font-family: ui-rounded, "Nunito", "Trebuchet MS", system-ui, sans-serif;
+        font-weight: 800;
+        font-size: 1.1rem;
+        margin: 0 0 14px;
+        padding: 7px 16px;
+        border-radius: 999px;
+        background: var(--c);
+        color: #fff;
+        transform: rotate(-1.5deg);
+        box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.18);
+      }
+      .lks {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 14px;
+      }
+      .lk {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 15px;
+        background: var(--card);
+        border: 2px solid var(--tx);
+        border-radius: 20px;
+        color: var(--tx);
+        text-decoration: none;
+        box-shadow: 4px 4px 0 var(--c);
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+      .lk:nth-child(odd) {
+        transform: rotate(-0.7deg);
+      }
+      .lk:nth-child(even) {
+        transform: rotate(0.7deg);
+      }
+      .lk:hover {
+        transform: translate(-2px, -3px) rotate(-1.5deg) scale(1.03);
+        box-shadow: 8px 8px 0 var(--c);
+      }
+      .lk .ic {
+        font-size: 1.8rem;
+        display: inline-block;
+      }
+      .lk:hover .ic {
+        animation: bob 0.8s ease-in-out infinite;
+      }
+      .lk b {
+        display: block;
+        font-size: 1rem;
+      }
+      .lk small {
+        color: var(--mu);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hero .em span,
+        .lk:hover .ic {
+          animation: none;
+        }
+        .lk,
+        .lk:hover,
+        .cta:hover {
+          transform: none;
+        }
+      }
+      /* ===== 5. ESTRUCTURA GENERAL  (vistas, aviso, pie de página) ===== */
+      .aviso {
+        margin: 0 0 16px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: var(--ac2);
+        border: 1px solid var(--bd);
+        border-left: 5px solid var(--ac);
+        font-size: 0.92rem;
+      }
+      .view {
+        display: none;
+      }
+      .view.on {
+        display: block;
+      }
+      h1.s {
+        font-size: clamp(1.5rem, 5vw, 2.1rem);
+        margin: 0 0 4px;
+      }
+      footer {
+        text-align: center;
+        color: var(--mu);
+        font-size: 0.85rem;
+        margin-top: 30px;
+      }
+      /* ===== 6. SEMILLAS y MUNDOS  (buscador, filtros y tarjetas) ===== */
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      input[type="search"] {
+        flex: 1 1 220px;
+        padding: 10px 14px;
+        border: 1px solid var(--bd);
+        border-radius: 10px;
+        background: var(--card);
+        color: var(--tx);
+        font-size: 1rem;
+      }
+      .chip {
+        padding: 8px 14px;
+        border: 1px solid var(--bd);
+        border-radius: 999px;
+        background: var(--card);
+        color: var(--tx);
+        cursor: pointer;
+        font-size: 0.9rem;
+      }
+      .chip.on {
+        background: var(--ac);
+        border-color: var(--ac);
+        color: #fff;
+      }
+      .stats {
+        color: var(--mu);
+        font-size: 0.9rem;
+        margin: 8px 0 16px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 10px;
+      }
+      .card {
+        box-shadow: 0 2px 10px rgba(120, 90, 170, 0.12);
+        background: var(--card);
+        border: 1px solid var(--bd);
+        border-left: 5px solid var(--c);
+        border-radius: 10px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        cursor: pointer;
+      }
+      .card.own {
+        background: var(--ac2);
+      }
+      .card b {
+        font-size: 1rem;
+      }
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.8rem;
+        color: var(--mu);
+      }
+      .tag {
+        color: var(--c);
+        font-weight: 600;
+      }
+      .own-l {
+        font-size: 0.8rem;
+        color: var(--ac);
+      }
+      .im {
+        position: relative;
+        aspect-ratio: 1;
+        border-radius: 6px;
+        overflow: hidden;
+        background: var(--bd);
+      }
+      .im img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .mb {
+        position: absolute;
+        right: 6px;
+        bottom: 6px;
+        border: 0;
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 0.75rem;
+        background: rgba(0, 0, 0, 0.65);
+        color: #fff;
+        cursor: pointer;
+      }
+      /* ===== 7. VENTANA DE IMAGEN AMPLIADA ===== */
+      #md {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.75);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 50;
+      }
+      #md.on {
+        display: flex;
+      }
+      #md div {
+        max-width: 640px;
+        width: 100%;
+        background: var(--card);
+        border-radius: 12px;
+        padding: 12px;
+      }
+      #md img {
+        width: 100%;
+        border-radius: 8px;
+        display: block;
+      }
+      #md p {
+        margin: 8px 0 0;
+        font-weight: 600;
+      }
+      .empty {
+        color: var(--mu);
+        padding: 24px 0;
+      }
+      /* ===== 8. AJUSTES POSTERIORES  (banner, redes, estilo sticker).
+               ATENCIÓN: estas reglas van al final y pisan a las de arriba si se repiten. ===== */
+      .ban {
+        display: block;
+        width: 100vw;
+        margin: 0 0 0 calc(50% - 50vw);
+        height: auto;
+        max-height: 72vh;
+        object-fit: cover;
+        object-position: center 30%;
+        border-bottom: 3px solid var(--tx);
+      }
+      .hero.hi {
+        margin-top: -34px;
+        position: relative;
+        padding: 26px 18px 28px;
+        width: calc(100% - 20px);
+        margin-left: auto;
+        margin-right: auto;
+      }
+      html,
+      body {
+        overflow-x: hidden;
+      }
+      .redes {
+        background: #f9b6e3 url("imagenes/fondo-redes.webp") no-repeat center bottom/cover;
+        border: 3px solid var(--tx);
+        border-radius: 24px;
+        box-shadow: 6px 6px 0 var(--kc);
+        padding: 20px 19% 22px 36%;
+        min-height: 300px;
+      }
+      .redes .lks {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .redes .lk {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 860px) {
+        .redes {
+          padding: 18px 14px 150px;
+          background-size: 900px auto;
+          background-position: 8% 100%;
+        }
+        .redes .lks {
+          grid-template-columns: 1fr;
+        }
+      }
+      #chips .chip {
+        --c: var(--ac);
+        border-color: var(--c);
+        background: var(--card);
+        background: color-mix(in srgb, var(--c) 14%, var(--card));
+        box-shadow: 3px 3px 0 var(--c);
+      }
+      #chips .chip:hover {
+        box-shadow: 5px 5px 0 var(--c);
+      }
+      #chips .chip.on {
+        background: var(--c);
+        border-color: var(--tx);
+        color: #fff;
+        box-shadow: 3px 3px 0 var(--tx);
+      }
+      .im img,
+      #md img {
+        -webkit-user-drag: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+      }
+      #md img {
+        max-height: 75vh;
+        object-fit: contain;
+        background: var(--bd);
+      }
+      .im.wide {
+        aspect-ratio: 16/9;
+      }
+      .im img {
+        cursor: zoom-in;
+      }
+      #md img.sq {
+        display: block;
+        width: auto;
+        max-width: min(100%, 512px);
+        max-height: 75vh;
+        margin: 0 auto;
+      }
+      #md p {
+        text-align: center;
+      }
+      /* Semillas estilo sticker */
+      .dh {
+        padding: 22px 16px 20px;
+        margin-bottom: 20px;
+      }
+      .dh .em {
+        font-size: 1.8rem;
+      }
+      .dh h1.s {
+        margin: 6px 0 4px;
+      }
+      .dh .sub {
+        margin: 0;
+      }
+      .aviso {
+        border: 2px solid var(--tx);
+        border-left: 2px solid var(--tx);
+        border-radius: 16px;
+        background: var(--hero1);
+        box-shadow: 4px 4px 0 var(--ep);
+        transform: rotate(-0.4deg);
+        margin-bottom: 20px;
+      }
+      input[type="search"] {
+        border: 2px solid var(--tx);
+        border-radius: 999px;
+        padding: 11px 18px;
+        box-shadow: 3px 3px 0 var(--ac);
+      }
+      .chip {
+        border: 2px solid var(--tx);
+        font-weight: 700;
+        box-shadow: 3px 3px 0 var(--bd);
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+      .chip:hover {
+        transform: translate(-1px, -2px) rotate(-1deg);
+        box-shadow: 5px 5px 0 var(--ac);
+      }
+      .chip.on {
+        box-shadow: 3px 3px 0 var(--tx);
+      }
+      .stats {
+        display: inline-block;
+        background: var(--card);
+        border: 2px dashed var(--ac);
+        border-radius: 999px;
+        padding: 5px 14px;
+        font-weight: 700;
+        color: var(--h1);
+      }
+      .grid {
+        gap: 16px;
+      }
+      .card {
+        border: 2px solid var(--tx);
+        border-radius: 20px;
+        box-shadow: 4px 4px 0 var(--c);
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+        position: relative;
+      }
+      .card:nth-child(odd) {
+        transform: rotate(-0.6deg);
+      }
+      .card:nth-child(even) {
+        transform: rotate(0.6deg);
+      }
+      .card:hover {
+        transform: translate(-2px, -3px) rotate(-1.2deg) scale(1.03);
+        box-shadow: 8px 8px 0 var(--c);
+      }
+      .card .im {
+        border: 2px solid var(--tx);
+        border-radius: 14px;
+      }
+      .card.own {
+        background: var(--hero1);
+      }
+      .own-l {
+        align-self: flex-start;
+        background: var(--ep);
+        color: #fff;
+        border-radius: 999px;
+        padding: 2px 10px;
+        font-weight: 700;
+        transform: rotate(-2deg);
+      }
+      .tag {
+        font-weight: 800;
+      }
+      .mb {
+        border: 2px solid #fff;
+        font-weight: 700;
+      }
+      #md div {
+        border: 3px solid var(--tx);
+        border-radius: 22px;
+        box-shadow: 7px 7px 0 var(--ac);
+      }
+      #md img {
+        border-radius: 14px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .chip:hover,
+        .card,
+        .card:hover,
+        .aviso {
+          transform: none;
+        }
+      }
+
+      /* ===== 9. TUTORIALES  (videos de YouTube dentro de la web) ===== */
+      #gridt {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      }
+      #gridt .card,
+      #gridt .card:hover {
+        transform: none !important;
+        cursor: default;
+      }
+      .tv {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 2px solid var(--tx);
+        background: #000 center / cover no-repeat;
+        cursor: pointer;
+      }
+      .tv::after {
+        content: "▶";
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 64px;
+        height: 64px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--kc);
+        color: #fff;
+        font-size: 1.6rem;
+        border: 3px solid #fff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+        transition: transform 0.15s;
+      }
+      .tv:hover::after {
+        transform: scale(1.12);
+      }
+      .yt {
+        display: inline-block;
+        margin-top: 6px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--kc);
+        text-decoration: none;
+      }
+      .yt:hover {
+        text-decoration: underline;
+      }
+      /* Ventana grande del video */
+      #vd {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: rgba(20, 10, 40, 0.88);
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+      }
+      #vd.on {
+        display: flex;
+      }
+      #vd .vwrap {
+        width: min(96vw, 1100px);
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      #vd .vx {
+        align-self: flex-end;
+        padding: 8px 18px;
+        border-radius: 999px;
+        border: 2px solid var(--tx);
+        background: var(--kc);
+        color: #fff;
+        font-weight: 800;
+        font-size: 0.95rem;
+        cursor: pointer;
+        box-shadow: 3px 3px 0 var(--tx);
+      }
+      #vd .vbox {
+        align-self: center;
+        width: min(100%, calc((100vh - 90px) * 16 / 9));
+        aspect-ratio: 16 / 9;
+        border: 3px solid var(--tx);
+        border-radius: 18px;
+        overflow: hidden;
+        background: #000;
+        box-shadow: 7px 7px 0 var(--kc);
+      }
+      #vd iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+      }
+
+      /* ===== 10. MEJORAS: Respaldo, NUEVO, Preguntas frecuentes, Volver arriba ===== */
+      .respaldo {
+        background: var(--card);
+        border: 2px solid var(--tx);
+        border-radius: 16px;
+        box-shadow: 4px 4px 0 var(--ac);
+        padding: 12px 14px;
+        margin-bottom: 14px;
+      }
+      .respaldo[hidden] {
+        display: none;
+      }
+      .respaldo p {
+        margin: 0 0 8px;
+        font-size: 0.92rem;
+      }
+      .respaldo textarea {
+        width: 100%;
+        resize: vertical;
+        border: 2px solid var(--tx);
+        border-radius: 12px;
+        padding: 8px 10px;
+        font: inherit;
+        font-size: 0.8rem;
+        background: var(--bg);
+        color: var(--tx);
+      }
+      .respaldo input[type="text"] {
+        flex: 1;
+        min-width: 0;
+        border: 2px solid var(--tx);
+        border-radius: 999px;
+        padding: 9px 16px;
+        font: inherit;
+        background: var(--card);
+        color: var(--tx);
+      }
+      .respMsg {
+        font-weight: 700;
+        min-height: 1.2em;
+        color: var(--ep);
+      }
+      .new-l {
+        position: absolute;
+        top: -9px;
+        right: -6px;
+        z-index: 2;
+        background: var(--sp);
+        color: #fff;
+        font-weight: 800;
+        font-size: 0.75rem;
+        padding: 3px 10px;
+        border-radius: 999px;
+        border: 2px solid var(--tx);
+        transform: rotate(6deg);
+      }
+      .faq details {
+        background: var(--card);
+        border: 2px solid var(--tx);
+        border-radius: 16px;
+        box-shadow: 3px 3px 0 var(--c);
+        padding: 10px 14px;
+        margin-bottom: 10px;
+      }
+      .faq summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+      .faq details p {
+        margin: 8px 0 2px;
+        color: var(--mu);
+      }
+      .faq a {
+        color: var(--gp);
+        font-weight: 700;
+      }
+      #up {
+        position: fixed;
+        right: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        z-index: 50;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 3px solid var(--tx);
+        background: var(--ac);
+        color: #fff;
+        font-size: 1.4rem;
+        font-weight: 900;
+        cursor: pointer;
+        box-shadow: 3px 3px 0 var(--tx);
+        display: none;
+      }
+      #up.on {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- ======= BARRA SUPERIOR: pestañas y modo oscuro ======= -->
+      <div class="top">
+        <nav class="tabs">
+          <a href="#inicio" id="t-inicio">🌿 Inicio</a><a href="#semillas" id="t-semillas">🌱 Guía de Semillas</a
+          ><a href="#mundos" id="t-mundos">🗺️ Mundos</a
+          ><a href="#tutoriales" id="t-tutoriales">🎬 Tutoriales</a>
+        </nav>
+        <button class="chip" id="th"></button>
+      </div>
+      <!-- ======= PESTAÑA 1: INICIO ======= -->
+      <!-- Para agregar un botón: copia un bloque <a class="lk"> completo y pégalo dentro de su grupo. -->
+      <div class="view" id="v-inicio">
+        <img class="ban" alt="LuvaNai en su jardín de semillas" src="imagenes/banner.webp" />
+        <div class="hero hi">
+          <h1>¡Bienvenido al Jardín!</h1>
+          <p class="sub">
+            Todo lo que necesitás está acá. ¡Pasá, pasá, que hay semillas para todos! 🌱
+          </p>
+        </div>
+
+        <!-- ----- DESCARGAS ----- -->
+        <section class="grp" style="--c:var(--ep)">
+          <h2><span>🌿</span> ¡Llevate tus Semillas!</h2>
+          <div class="lks">
+
+            <a class="lk" href="https://web-jardinera.pages.dev/" target="_blank" rel="noopener">
+              <span class="ic">🌿</span>
+              <span class="tx"><b>WEB JARDINERA</b><small>Descargá tus Semillas desde la web</small></span>
+            </a>
+
+            <a class="lk" href="https://1024terabox.com/s/1FiX7HZrHlbdnOC4-Z7s55w" target="_blank" rel="noopener">
+              <span class="ic">🌱</span>
+              <span class="tx"><b>JARDÍN EN TERABOX</b><small>Descargá tus Semillas desde Terabox</small></span>
+            </a>
+
+            <a class="lk" href="https://t.me/+27fPfR_vWwwzYzVh" target="_blank" rel="noopener">
+              <span class="ic">📲</span>
+              <span class="tx"><b>TELEGRAM</b><small>Descargá tus Semillas desde Telegram</small></span>
+            </a>
+
+          </div>
+        </section>
+
+        <!-- ----- GUÍAS Y COMUNIDAD ----- -->
+        <section class="grp" style="--c:var(--gp)">
+          <h2><span>🌻</span> Charlemos y aprendamos</h2>
+          <div class="lks">
+
+            <a class="lk" href="https://discord.com/servers/el-jardin-de-luva--1448484344174743595" target="_blank" rel="noopener">
+              <span class="ic">💬</span>
+              <span class="tx"><b>Discord · El Jardín de Luva 🌻</b><small>Unite a la comunidad</small></span>
+            </a>
+
+            <a class="lk" href="https://rumble.com/user/LuvaNai" target="_blank" rel="noopener">
+              <span class="ic">📺</span>
+              <span class="tx"><b>Tutoriales en Rumble</b><small>Mirá cómo se instalan</small></span>
+            </a>
+
+          </div>
+        </section>
+
+        <!-- ----- DONACIONES ----- -->
+        <section class="grp" style="--c:var(--sp)">
+          <h2><span>💧</span> Regale agüita al Jardín</h2>
+          <div class="lks">
+
+            <a class="lk" href="https://paypal.me/lucyvera1" target="_blank" rel="noopener">
+              <span class="ic">💙</span>
+              <span class="tx"><b>PayPal</b><small>Donaciones</small></span>
+            </a>
+
+            <a class="lk" href="https://cafecito.app/luvanai" target="_blank" rel="noopener">
+              <span class="ic">☕</span>
+              <span class="tx"><b>Cafecito</b><small>Donaciones (Argentina)</small></span>
+            </a>
+
+            <a class="lk" href="https://ko-fi.com/luvanai" target="_blank" rel="noopener">
+              <span class="ic">☕</span>
+              <span class="tx"><b>Ko-fi</b><small>Donaciones (Internacional)</small></span>
+            </a>
+
+          </div>
+        </section>
+
+        <!-- ----- REDES SOCIALES ----- -->
+        <section class="grp redes" style="--c:var(--kc)">
+          <h2><span>💜</span> ¡Seguime en redes!</h2>
+          <div class="lks">
+
+            <a class="lk" href="https://www.youtube.com/@LuvaNai" target="_blank" rel="noopener">
+              <span class="ic">❤️</span>
+              <span class="tx"><b>YouTube</b><small>LuvaNai</small></span>
+            </a>
+
+            <a class="lk" href="https://www.instagram.com/luvanaioficial/" target="_blank" rel="noopener">
+              <span class="ic">🧡</span>
+              <span class="tx"><b>Instagram</b><small>@luvanaioficial</small></span>
+            </a>
+
+            <a class="lk" href="https://www.facebook.com/profile.php?id=61594199633049" target="_blank" rel="noopener">
+              <span class="ic">💙</span>
+              <span class="tx"><b>Facebook</b><small>@luvanai</small></span>
+            </a>
+
+            <a class="lk" href="https://www.tiktok.com/@luva.nai" target="_blank" rel="noopener">
+              <span class="ic">🖤</span>
+              <span class="tx"><b>TikTok</b><small>@luva.nai</small></span>
+            </a>
+
+            <a class="lk" href="https://www.twitch.tv/luvanai" target="_blank" rel="noopener">
+              <span class="ic">💜</span>
+              <span class="tx"><b>Twitch</b><small>LuvaNai</small></span>
+            </a>
+
+            <a class="lk" href="https://kick.com/luvanai" target="_blank" rel="noopener">
+              <span class="ic">💚</span>
+              <span class="tx"><b>Kick</b><small>LuvaNai</small></span>
+            </a>
+
+          </div>
+        </section>
+        <!-- ----- PREGUNTAS FRECUENTES ----- -->
+        <!-- Para agregar una pregunta: copia un bloque <details> completo y cambia el texto. -->
+        <section class="grp faq" style="--c: var(--sp)">
+          <h2><span>❓</span> Preguntas frecuentes</h2>
+
+          <details>
+            <summary>¿La Guía de Semillas es para descargar?</summary>
+            <p>
+              No. La pestaña <b>Guía de Semillas</b> es solo una guía para conocer las Semillas. Las
+              descargas están en los botones de <b>¡Llevate tus Semillas!</b>.
+            </p>
+          </details>
+
+          <details>
+            <summary>¿Cómo marco las Semillas que ya tengo?</summary>
+            <p>
+              Tocá la tarjeta de la Semilla y se marca como “Lo tengo”. Se guarda en tu navegador. Si
+              querés pasar tu lista a otro dispositivo, usá el botón <b>💾 Respaldo</b>.
+            </p>
+          </details>
+
+          <details>
+            <summary>¿Cómo encuentro una Semilla?</summary>
+            <p>
+              Escribí su nombre, su código (como EP01 o SP65) o su tipo (como “expansión”) en el
+              buscador, o usá los botones de colores. <b>🌱 Me faltan</b> muestra solo las que todavía no
+              marcaste.
+            </p>
+          </details>
+
+          <details>
+            <summary>¿Dónde veo cómo se hace todo paso a paso?</summary>
+            <p>En la pestaña <b>🎬 Tutoriales</b> están los videos explicados.</p>
+          </details>
+
+          <details>
+            <summary>¿Tenés otra duda?</summary>
+            <p>
+              Escribinos en el
+              <a href="https://discord.com/servers/el-jardin-de-luva--1448484344174743595" target="_blank" rel="noopener"
+                >Discord de El Jardín de Luva</a
+              >.
+            </p>
+          </details>
+        </section>
+      </div>
+      <!-- ======= PESTAÑA 2: GUÍA DE SEMILLAS (las tarjetas se generan solas desde el script) ======= -->
+      <div class="view" id="v-semillas">
+        <div class="hero dh">
+          <div class="em">
+            <span>🎮</span><span>🌱</span><span>💎</span><span>🦋</span><span>🏡</span>
+          </div>
+          <h1 class="s">Índice de Semillas de Los Sims 4</h1>
+          <p class="sub">Buscá, filtrá por tipo y tocá un pack para marcarlo como “lo tengo” ✨</p>
+        </div>
+        <div class="aviso">
+          ℹ️ <b>Esto no es una página de descargas.</b> Es solo una guía para conocer las Semillas de
+          Los Sims 4: sus nombres, tipos y fechas de lanzamiento.
+        </div>
+        <div class="bar">
+          <input
+            type="search"
+            id="q"
+            placeholder="Buscar por nombre, código o tipo (ej. EP01)…"
+            aria-label="Buscar por nombre, código o tipo"
+          /><button class="chip" id="ord"></button>
+        </div>
+        <div class="bar" id="chips"></div>
+        <div class="bar">
+          <button class="chip" id="all" title="Marca todos los packs que se ven ahora">
+            ✓ Marcar todos</button
+          ><button class="chip" id="none" title="Desmarca todos los packs que se ven ahora">
+            Desmarcar todos</button
+          ><button class="chip" id="falta" title="Muestra solo las Semillas que aún no marcaste">
+            🌱 Me faltan</button
+          ><button class="chip" id="resp" title="Guarda tu lista o pásala a otro dispositivo">
+            💾 Respaldo
+          </button>
+        </div>
+        <div class="respaldo" id="respPanel" hidden>
+          <p>
+            <b>Tu código</b>: cópialo para guardar tu lista o pasarla a otro celular o computadora.
+            Para restaurarla, pega el código abajo y toca <b>Cargar</b>.
+          </p>
+          <textarea id="respCode" readonly rows="3" aria-label="Tu código"></textarea>
+          <div class="bar">
+            <button class="chip" id="respCopy">📋 Copiar mi código</button>
+          </div>
+          <div class="bar">
+            <input type="text" id="respIn" placeholder="Pega aquí tu código…" aria-label="Pegar código" />
+            <button class="chip" id="respLoad">Cargar</button>
+          </div>
+          <div id="respMsg" class="respMsg"></div>
+        </div>
+        <div class="stats" id="stats"></div>
+        <div class="grid" id="grid"></div>
+      </div>
+      <!-- ======= PESTAÑA 3: MUNDOS (también se genera desde el script) ======= -->
+      <div class="view" id="v-mundos">
+        <div class="hero dh">
+          <div class="em">
+            <span>🗺️</span><span>🏡</span><span>🌳</span><span>🏝️</span><span>⛰️</span>
+          </div>
+          <h1 class="s">Mundos de Los Sims 4</h1>
+          <p class="sub">Mirá cómo es el mundo de cada pack. Tocá un mapa para verlo grande ✨</p>
+        </div>
+        <div class="bar">
+          <input
+            type="search"
+            id="qm"
+            placeholder="Buscar mundo, pack o código…"
+            aria-label="Buscar mundo o pack"
+          />
+        </div>
+        <div class="stats" id="statsm"></div>
+        <div class="grid" id="gridm"></div>
+      </div>
+      <!-- ======= PESTAÑA 4: TUTORIALES (los videos se agregan en "7. LISTA DE TUTORIALES") ======= -->
+      <div class="view" id="v-tutoriales">
+        <div class="hero dh">
+          <div class="em">
+            <span>🎬</span><span>📺</span><span>🌱</span><span>✨</span><span>🏡</span>
+          </div>
+          <h1 class="s">Tutoriales</h1>
+          <p class="sub">Mirá los videos paso a paso sin salir de la web ✨</p>
+        </div>
+        <div class="grid" id="gridt"></div>
+        <div class="lks" style="margin-top: 22px">
+          <a class="lk" style="--c: var(--kc)" href="https://www.youtube.com/@LuvaNai" target="_blank" rel="noopener">
+            <span class="ic">❤️</span>
+            <span class="tx"><b>Más tutoriales en YouTube</b><small>Visitá el canal de LuvaNai</small></span>
+          </a>
+        </div>
+      </div>
+      <!-- ======= PIE DE PÁGINA ======= -->
+      <footer>🌿 LuvaNai · El Jardín de Luva 🌿</footer>
+    </main>
+    <!-- ======= BOTÓN VOLVER ARRIBA ======= -->
+    <button id="up" type="button" aria-label="Volver arriba">↑</button>
+
+    <!-- ======= VENTANA GRANDE PARA REPRODUCIR VIDEOS ======= -->
+    <div id="vd">
+      <div class="vwrap">
+        <button class="vx" type="button" aria-label="Cerrar video">✕ Cerrar</button>
+        <div class="vbox" id="vbox"></div>
+      </div>
+    </div>
+
+    <!-- ======= VENTANA PARA VER IMÁGENES GRANDES ======= -->
+    <div id="md">
+      <div><img id="mi" alt="" /></div>
+    </div>
+    <script>
+      // ==================================================================
+      // 1. TIPOS DE SEMILLA: nombre que se muestra y color de cada tipo
+      // ==================================================================
+      const T = {
+        EP: ["Pack de expansión", "--ep"],
+        GP: ["Pack de contenido", "--gp"],
+        SP: ["Pack de accesorios", "--sp"],
+        KC: ["Kit de creadores", "--kc"],
+        KIT: ["Kit estándar", "--kit"],
+      };
+      // Códigos que son KITS DE CREADORES (si sale uno nuevo, agrégalo aquí)
+      const KC = new Set([
+        "SP56",
+        "SP57",
+        "SP61",
+        "SP62",
+        "SP63",
+        "SP64",
+        "SP71",
+        "SP72",
+        "SP73",
+        "SP74",
+        "SP81",
+        "SP82",
+      ]);
+      // Códigos que son PACKS DE ACCESORIOS (si sale uno nuevo, agrégalo aquí)
+      const ST = new Set([
+        "FP01",
+        "SP01",
+        "SP02",
+        "SP03",
+        "SP04",
+        "SP05",
+        "SP06",
+        "SP07",
+        "SP08",
+        "SP09",
+        "SP10",
+        "SP11",
+        "SP12",
+        "SP13",
+        "SP14",
+        "SP15",
+        "SP16",
+        "SP17",
+        "SP18",
+        "SP46",
+        "SP49",
+      ]);
+      // ==================================================================
+      // 2. LISTA DE SEMILLAS  <<< AQUÍ AGREGAS LOS NUEVOS >>>
+      // Una línea por Semilla, con este formato:   CÓDIGO|Nombre|dd/mm/aaaa
+      // Ejemplo:   SP87|Nombre del pack|15/03/2027
+      // Pega la línea nueva ANTES de la de FP01. Sin comas ni comillas.
+      // La portada va en  imagenes/portadas/CÓDIGO.webp  (también sirve .jpg)
+      // ==================================================================
+      const D = `EP01|¡A Trabajar!|31/03/2015
+EP02|¿Quedamos?|08/12/2015
+EP03|Urbanitas|01/11/2016
+EP04|Perros y Gatos|10/11/2017
+EP05|Las 4 Estaciones|22/06/2018
+EP06|¡Rumbo a la Fama!|16/11/2018
+EP07|Vida Isleña|21/06/2019
+EP08|Días de Universidad|15/11/2019
+EP09|Vida Ecológica|05/06/2020
+EP10|Escapada a la Nieve|13/11/2020
+EP11|Vida en el Pueblo|22/07/2021
+EP12|Años High School|28/07/2022
+EP13|Creciendo en Familia|16/03/2023
+EP14|Rancho de Caballos|20/07/2023
+EP15|Se Alquila|07/12/2023
+EP16|¡Viva el Amor!|25/07/2024
+EP17|Vida y Más Allá|31/10/2024
+EP18|Ocio y Negocio|06/03/2025
+EP19|Naturaleza Encantada|10/07/2025
+EP20|¡A la Aventura!|02/10/2025
+EP21|Dinastías y Linajes|12/02/2026
+GP01|De Acampada|13/01/2015
+GP02|Día de Spa|14/07/2015
+GP03|Escapada Gourmet|07/06/2016
+GP04|Vampiros|24/01/2017
+GP05|Papás y Mamás|30/05/2017
+GP06|Aventura en la Selva|27/02/2018
+GP07|StrangerVille|26/02/2019
+GP08|El Reino de la Magia|10/09/2019
+GP09|Star Wars: Viaje a Batuu|08/09/2020
+GP10|Interiorismo|01/06/2021
+GP11|¡Sí, Quiero!|23/02/2022
+GP12|Licántropos|16/06/2022
+SP01|Fiesta Glamurosa|19/05/2015
+SP02|Patio de Ensueño|16/06/2015
+SP03|Cocina Divina|11/08/2015
+SP04|Escalofriante|29/09/2015
+SP05|Noche de Cine|12/01/2016
+SP06|Jardín Romántico|09/02/2016
+SP07|Cuarto de Niños|28/06/2016
+SP08|Diversión en el Patio|19/07/2016
+SP09|Glamour Vintage|06/12/2016
+SP10|Noche de Bolos|29/03/2017
+SP11|Fitness|20/06/2017
+SP12|Infantes|24/08/2017
+SP13|Día de Colada|16/01/2018
+SP14|Mi Primera Mascota|13/03/2018
+SP15|Moschino|13/08/2019
+SP16|Minicasas|21/01/2020
+SP17|Portentos del Punto|28/07/2020
+SP18|Fenómenos Paranormales|26/01/2021
+SP20|Moda Retro|02/03/2021
+SP21|Cocina Campestre|02/03/2021
+SP22|Zafarrancho de Limpieza|02/03/2021
+SP23|Oasis en el Patio|18/05/2021
+SP24|Fashion Street|05/10/2021
+SP25|Loft Industrial|26/08/2021
+SP26|Moda de Aeropuerto|05/10/2021
+SP28|Moda Masculina Moderna|02/12/2021
+SP29|Decoración Vegetal|09/11/2021
+SP30|Colores de Carnaval|03/02/2022
+SP31|Decoración Maximalista|21/03/2022
+SP32|Noches Chic|26/05/2022
+SP33|Minicampistas|26/05/2022
+SP34|Moda Mini|01/09/2022
+SP35|Oasis de Lujo|14/09/2022
+SP36|Pastel Pop|10/11/2022
+SP37|Desorden Decorativo|10/11/2022
+SP38|Moda Íntima|19/01/2023
+SP39|Objetos para el Baño|19/01/2023
+SP40|Invernadero Idílico|20/04/2023
+SP41|Tesoros del Sótano|20/04/2023
+SP42|Vuelta al Grunge|01/06/2023
+SP43|Rincón de Lectura|01/06/2023
+SP44|¡Al Agua, Patos!|07/09/2023
+SP45|Lujo Moderno|07/09/2023
+SP46|Chef de Casa|28/09/2023
+SP47|Castillo con Clase|18/01/2024
+SP48|Gusto Gótico|18/01/2024
+SP49|Creaciones Cristalinas|29/02/2024
+SP50|Homenaje Urbano|18/04/2024
+SP51|Decoración Festiva|18/04/2024
+SP52|Retiro en la Riviera|30/05/2024
+SP53|Bistró Acogedor|30/05/2024
+SP54|Estudio de Arte|19/09/2024
+SP55|Cuarto de Cuentos|19/09/2024
+SP56|Fiesta de Pijamas|14/11/2024
+SP57|Caprichos Kitsch|14/11/2024
+SP58|Rincón Gamer|16/01/2025
+SP59|Santuario Secreto|16/01/2025
+SP60|Cuarto de Casanova|10/04/2025
+SP61|Salón Sofisticado|10/04/2025
+SP62|Elegancia Ejecutiva|01/05/2025
+SP63|Baño Elegante|01/05/2025
+SP64|Estilo Encantador|26/06/2025
+SP65|Taller de Restauración|26/06/2025
+SP66|Años Dorados|14/08/2025
+SP67|Menaje de Cocina|14/08/2025
+SP68|Casa de Bob Esponja|02/10/2025
+SP69|Moda de Otoño|02/10/2025
+SP70|Cuarto Infantil de Bob Esponja|16/10/2025
+SP71|Recibidor Rural|16/10/2025
+SP72|Maquillaje con Glamour|22/01/2026
+SP73|Retiro Moderno|22/01/2026
+SP74|De la Huerta a la Mesa|19/03/2026
+SP75|Cuarto de las Maravillas|19/03/2026
+SP76|Estilo de Cine Clásico|30/04/2026
+SP77|Hora del Té|30/04/2026
+SP78|Salón de Baile de Máscaras de LB|21/05/2026
+SP79|Galas de Baile de Máscaras de LB|21/05/2026
+SP80|Salón de Música|23/07/2026
+SP81|Sueños Silvestres|18/06/2026
+SP82|El Patio de mi Casa|18/06/2026
+SP83|Mean Girls|27/08/2026
+SP84|Clueless|27/08/2026
+SP85|Vestidor de Ensueño|03/12/2026
+SP86|Taller de Escritura|03/12/2026
+FP01|Felices Fiestas|`
+        .split("\n")
+        .map((l) => {
+          const [c, n, d] = l.split("|"),
+            p = d.split("/");
+          return {
+            c,
+            t: ST.has(c) ? "SP" : KC.has(c) ? "KC" : c.startsWith("SP") ? "KIT" : c.slice(0, 2),
+            n,
+            d,
+            k: d ? +(p[2] + p[1] + p[0]) : 0,
+          };
+        });
+      // ==================================================================
+      // 3. Semillas que tienen mapa de mundo (imagenes/mundos/CÓDIGO.webp, también sirve .jpg)
+      // Si agregas un mapa nuevo, pon su código en esta lista.
+      // ==================================================================
+      const MUNDOS = new Set([
+        "EP01",
+        "EP02",
+        "EP03",
+        "EP04",
+        "EP06",
+        "EP07",
+        "EP08",
+        "EP09",
+        "EP10",
+        "EP11",
+        "EP12",
+        "EP13",
+        "EP14",
+        "EP15",
+        "EP16",
+        "EP17",
+        "EP18",
+        "EP19",
+        "EP20",
+        "EP21",
+        "GP01",
+        "GP04",
+        "GP06",
+        "GP07",
+        "GP08",
+        "GP09",
+        "GP11",
+        "GP12",
+      ]);
+      // ==================================================================
+      // 4. FUNCIONES DE LA PESTAÑA SEMILLAS (marcar, filtrar, dibujar tarjetas)
+      // ==================================================================
+      const sinImg = new Set();
+      // Etiqueta NUEVO: Semillas con fecha de los últimos 60 días
+      const ymd = (x) => x.getFullYear() * 10000 + (x.getMonth() + 1) * 100 + x.getDate();
+      const hoyK = ymd(new Date());
+      const limiteK = ymd(new Date(Date.now() - 60 * 864e5));
+      const esNuevo = (d) => d.k >= limiteK && d.k <= hoyK;
+      let own = {},
+        f = "ALL",
+        desc = false;
+      let faltan = false;
+      try {
+        own = JSON.parse(localStorage.getItem("sims4own2") || "{}");
+      } catch (e) {}
+      const $ = (id) => document.getElementById(id);
+      const norm = (s) =>
+        s
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+      const hay = (d) => norm(d.n + " " + d.c + " " + T[d.t][0]);
+      function save() {
+        try {
+          localStorage.setItem("sims4own2", JSON.stringify(own));
+        } catch (e) {}
+      }
+      // Botones de filtro por tipo (Todos, Expansiones, etc.)
+      function chips() {
+        const c = $("chips"),
+          all = [
+            ["ALL", "Todos"],
+            ...Object.keys(T).map((k) => [
+              k,
+              {
+                EP: "Packs de expansión",
+                GP: "Packs de contenido",
+                SP: "Packs de accesorios",
+                KC: "Kits de creadores",
+                KIT: "Kits estándar",
+              }[k],
+            ]),
+          ];
+        c.innerHTML = "";
+        all.forEach(([k, l]) => {
+          const n = k === "ALL" ? D.length : D.filter((d) => d.t === k).length;
+          const b = document.createElement("button");
+          b.className = "chip" + (f === k ? " on" : "");
+          b.style.setProperty("--c", k === "ALL" ? "var(--ac)" : "var(" + T[k][1] + ")");
+          b.textContent = l + " (" + n + ")";
+          b.onclick = () => {
+            f = k;
+            chips();
+            render();
+          };
+          c.appendChild(b);
+        });
+      }
+      // Dibuja las tarjetas de la pestaña Semillas
+      function render() {
+        const q = $("q").value.trim().toLowerCase();
+        $("ord").textContent = desc ? "Más recientes primero" : "Más antiguos primero";
+        const list = D.filter((d) => (f === "ALL" || d.t === f) && hay(d).includes(norm(q)) && (!faltan || !own[d.c])).sort(
+          (a, b) => (desc ? b.k - a.k : a.k - b.k),
+        );
+        const have = D.filter((d) => own[d.c]).length;
+        $("stats").textContent = list.length + " resultados · Tienes " + have + " de " + D.length;
+        const g = $("grid");
+        g.innerHTML = "";
+        if (!list.length) {
+          g.innerHTML = '<div class="empty">No se encontró ningún pack.</div>';
+          return;
+        }
+        list.forEach((d) => {
+          const e = document.createElement("div");
+          e.className = "card" + (own[d.c] ? " own" : "");
+          e.style.setProperty("--c", "var(" + T[d.t][1] + ")");
+          const tiene = !sinImg.has(d.c);
+          e.innerHTML =
+            (tiene
+              ? '<div class="im"><img alt="" loading="lazy" src="imagenes/portadas/' +
+                d.c +
+                '.webp">' +
+                "</div>"
+              : "") +
+            (esNuevo(d) ? '<span class="new-l">✨ NUEVO</span>' : "") +
+            '<b></b><div class="meta"><span class="tag">' +
+            T[d.t][0] +
+            " · " +
+            d.c +
+            "</span><span>" +
+            d.d +
+            "</span></div>" +
+            (own[d.c] ? '<span class="own-l">✓ Lo tengo</span>' : "");
+          const pi = e.querySelector(".im img");
+          if (pi)
+            pi.onerror = () => {
+              // Si no hay .webp, prueba con .jpg; si tampoco, quita la imagen
+              if (!pi.dataset.j) {
+                pi.dataset.j = 1;
+                pi.src = "imagenes/portadas/" + d.c + ".jpg";
+              } else {
+                sinImg.add(d.c);
+                pi.parentNode.remove();
+              }
+            };
+          if (pi) {
+            pi.draggable = false;
+            pi.onclick = (ev) => {
+              ev.stopPropagation();
+              $("mi").className = "sq";
+              $("mi").src = pi.src;
+              $("md").classList.add("on");
+            };
+          }
+          e.querySelector("b").textContent = d.n;
+          e.onclick = () => {
+            if (own[d.c]) delete own[d.c];
+            else own[d.c] = 1;
+            save();
+            render();
+          };
+          g.appendChild(e);
+        });
+      }
+      // Botones Marcar todos / Desmarcar todos (afectan a lo que se ve en pantalla)
+      function visibles() {
+        const q = $("q").value.trim().toLowerCase();
+        return D.filter((d) => (f === "ALL" || d.t === f) && hay(d).includes(norm(q)) && (!faltan || !own[d.c]));
+      }
+      $("all").onclick = () => {
+        visibles().forEach((d) => {
+          own[d.c] = 1;
+        });
+        save();
+        render();
+      };
+      $("none").onclick = () => {
+        visibles().forEach((d) => {
+          delete own[d.c];
+        });
+        save();
+        render();
+      };
+      $("md").onclick = () => $("md").classList.remove("on");
+      $("q").addEventListener("input", render);
+      $("ord").onclick = () => {
+        desc = !desc;
+        render();
+      };
+      // Botón "Me faltan"
+      $("falta").onclick = () => {
+        faltan = !faltan;
+        $("falta").classList.toggle("on", faltan);
+        render();
+      };
+      // Respaldo: copiar mi lista / cargar una lista guardada
+      function codigoRespaldo() {
+        return "LUVA:" + D.filter((d) => own[d.c]).map((d) => d.c).join(",");
+      }
+      $("resp").onclick = () => {
+        const p = $("respPanel");
+        p.hidden = !p.hidden;
+        $("resp").classList.toggle("on", !p.hidden);
+        $("respCode").value = codigoRespaldo();
+        $("respMsg").textContent = "";
+      };
+      $("respCopy").onclick = async () => {
+        const c = $("respCode");
+        c.value = codigoRespaldo();
+        try {
+          await navigator.clipboard.writeText(c.value);
+        } catch (e) {
+          c.select();
+          document.execCommand("copy");
+        }
+        $("respMsg").textContent = "✓ Código copiado";
+      };
+      $("respLoad").onclick = () => {
+        const v = $("respIn").value.trim();
+        if (!/^LUVA:/i.test(v)) {
+          $("respMsg").textContent = "Ese código no parece válido.";
+          return;
+        }
+        const validos = new Set(D.map((d) => d.c));
+        const lista = v.slice(5).split(",").map((x) => x.trim().toUpperCase()).filter((x) => validos.has(x));
+        own = {};
+        lista.forEach((c) => (own[c] = 1));
+        save();
+        render();
+        $("respCode").value = codigoRespaldo();
+        $("respIn").value = "";
+        $("respMsg").textContent = "✓ Se cargaron " + lista.length + " Semillas";
+      };
+      // Modo claro / modo oscuro
+      let th = "light";
+      try {
+        th = localStorage.getItem("sims4th") || "light";
+      } catch (e) {}
+      function setTh() {
+        document.documentElement.setAttribute("data-theme", th);
+        $("th").textContent = th === "dark" ? "☀️ Modo claro" : "🌙 Modo oscuro";
+      }
+      $("th").onclick = () => {
+        th = th === "dark" ? "light" : "dark";
+        try {
+          localStorage.setItem("sims4th", th);
+        } catch (e) {}
+        setTh();
+      };
+      setTh();
+      chips();
+      render();
+      // ==================================================================
+      // 5. PESTAÑA MUNDOS
+      // Los 3 mundos del juego base van aquí; los demás salen de la lista MUNDOS
+      // ==================================================================
+      const BASEW = [
+        { c: "BASE01", n: "Willow Creek", d: "02/09/2014" },
+        { c: "BASE02", n: "Oasis Springs", d: "02/09/2014" },
+        { c: "BASE03", n: "Newcrest", d: "11/06/2015" },
+      ].map((w) => {
+        const p = w.d.split("/");
+        return { ...w, tag: "Juego base", col: "var(--base)", k: +(p[2] + p[1] + p[0]) };
+      });
+      const MUN = [
+        ...BASEW,
+        ...D.filter((d) => MUNDOS.has(d.c)).map((d) => ({
+          c: d.c,
+          n: d.n,
+          d: d.d,
+          k: d.k,
+          tag: T[d.t][0] + " · " + d.c,
+          col: "var(" + T[d.t][1] + ")",
+        })),
+      ].sort((a, b) => a.k - b.k);
+      // Dibuja las tarjetas de la pestaña Mundos
+      function renderM() {
+        const q = $("qm").value.trim().toLowerCase();
+        const list = MUN.filter((w) => norm(w.n + " " + w.tag + " " + w.c).includes(norm(q)));
+        $("statsm").textContent = list.length + " mundos";
+        const g = $("gridm");
+        g.innerHTML = "";
+        if (!list.length) {
+          g.innerHTML = '<div class="empty">No se encontró ningún mundo.</div>';
+          return;
+        }
+        list.forEach((w) => {
+          const e = document.createElement("div");
+          e.className = "card";
+          e.style.setProperty("--c", w.col);
+          e.innerHTML =
+            '<div class="im wide"><img alt="" loading="lazy" src="imagenes/mundos/' +
+            w.c +
+            '.webp"></div><b></b><div class="meta"><span class="tag"></span><span>' +
+            w.d +
+            "</span></div>";
+          e.querySelector("b").textContent = w.n;
+          e.querySelector(".tag").textContent = w.tag;
+          const im = e.querySelector("img");
+          im.draggable = false;
+          im.onerror = () => {
+            // Si no hay .webp, prueba con .jpg
+            if (!im.dataset.j) {
+              im.dataset.j = 1;
+              im.src = "imagenes/mundos/" + w.c + ".jpg";
+            }
+          };
+          e.onclick = () => {
+            $("mi").className = "";
+            $("mi").src = im.src;
+            $("md").classList.add("on");
+          };
+          g.appendChild(e);
+        });
+      }
+      $("qm").addEventListener("input", renderM);
+      renderM();
+
+      // ==================================================================
+      // 7. LISTA DE TUTORIALES  <<< AQUÍ AGREGAS LOS VIDEOS >>>
+      // Una línea por video, con este formato:   ENLACE DEL VIDEO|Título
+      // Ejemplo:   https://youtu.be/AbCdEfGhIjK|Cómo instalar las Semillas
+      // (sirve el enlace normal de YouTube, el corto youtu.be o el de shorts)
+      // El video se reproduce dentro de la web al tocar su miniatura.
+      // ==================================================================
+      const TUTORIALES = `
+https://www.youtube.com/watch?v=Po22KRYmakE|¿Cómo funciona la Web Jardinera? 🌿 Guía completa
+https://www.youtube.com/watch?v=5YZOfTYLb-U|Te Enseño a Plantar el Árbol N°4 🌳 | Las Semillas de Luva 🌱
+https://www.youtube.com/watch?v=SIjLdEWqSFs|Te enseño a Plantar A MANO el Árbol N°4🌳| Las Semillas de Luva 🌱
+`.split("\n");
+
+      function ytId(s) {
+        const m = s.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);
+        return m ? m[1] : s.trim();
+      }
+      // Abre y cierra la ventana grande del video
+      function openV(id, titulo) {
+        const box = $("vbox");
+        box.innerHTML =
+          '<iframe src="https://www.youtube-nocookie.com/embed/' +
+          id +
+          '?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+        box.firstChild.title = titulo;
+        $("vd").classList.add("on");
+      }
+      function closeV() {
+        $("vd").classList.remove("on");
+        $("vbox").innerHTML = "";
+      }
+      $("vd").addEventListener("click", (e) => {
+        if (e.target === $("vd") || e.target.classList.contains("vx")) closeV();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeV();
+      });
+      // Dibuja las tarjetas de la pestaña Tutoriales (el video carga solo al tocar la miniatura)
+      function renderT() {
+        const g = $("gridt");
+        g.innerHTML = "";
+        const L = TUTORIALES.map((l) => l.trim()).filter(Boolean);
+        if (!L.length) {
+          g.innerHTML = '<div class="empty">Pronto habrá tutoriales aquí 🌱</div>';
+          return;
+        }
+        L.forEach((l) => {
+          const [u, ...r] = l.split("|");
+          const id = ytId(u);
+          const titulo = r.join("|").trim() || "Tutorial";
+          const e = document.createElement("div");
+          e.className = "card";
+          e.style.setProperty("--c", "var(--kc)");
+          e.innerHTML =
+            '<div class="tv" role="button" tabindex="0"></div><b></b><a class="yt" target="_blank" rel="noopener">▶ Ver en YouTube</a>';
+          e.querySelector(".yt").href = "https://www.youtube.com/watch?v=" + id;
+          e.querySelector("b").textContent = titulo;
+          const tv = e.querySelector(".tv");
+          tv.setAttribute("aria-label", "Reproducir: " + titulo);
+          tv.style.backgroundImage = "url(https://i.ytimg.com/vi/" + id + "/hqdefault.jpg)";
+          const play = () => openV(id, titulo);
+          tv.onclick = play;
+          tv.onkeydown = (ev) => {
+            if (ev.key === "Enter" || ev.key === " ") play();
+          };
+          g.appendChild(e);
+        });
+      }
+      renderT();
+    </script>
+    <script>
+      // ==================================================================
+      // 6. PROTECCIÓN DE IMÁGENES y NAVEGACIÓN ENTRE PESTAÑAS
+      // ==================================================================
+      // Botón volver arriba
+      const up = $("up");
+      window.addEventListener("scroll", () => up.classList.toggle("on", window.scrollY > 500));
+      up.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+      document.addEventListener("contextmenu", (e) => {
+        if (e.target.closest && e.target.closest("#v-semillas img,#v-mundos img,#md"))
+          e.preventDefault();
+      });
+      document.addEventListener("dragstart", (e) => {
+        if (e.target.tagName === "IMG" && e.target.closest("#v-semillas,#v-mundos,#md"))
+          e.preventDefault();
+      });
+      function nav() {
+        const v =
+          ["semillas", "mundos", "tutoriales"].find((k) => location.hash === "#" + k) || "inicio";
+        ["inicio", "semillas", "mundos", "tutoriales"].forEach((k) => {
+          $("v-" + k).classList.toggle("on", k === v);
+          $("t-" + k).classList.toggle("on", k === v);
+        });
+        closeV();
+        window.scrollTo(0, 0);
+      }
+      window.addEventListener("hashchange", nav);
+      nav();
+    </script>
+  </body>
+</html>
